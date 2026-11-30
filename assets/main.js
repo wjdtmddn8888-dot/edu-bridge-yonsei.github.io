@@ -86,11 +86,13 @@ const TEAM = [
    cost : 금액, 숫자만 (예: 12000). 아직 모르면 null → "정리 중"
    est  : 아직 확정되지 않은 예상 금액이면 true → 묶음에 "예상" 표시
           (확정되면 est 를 지우세요. 묶음 전체가 확정되면 "확정"으로 바뀝니다)
+   nobadge : true 면 그 묶음에 "확정"·"예상" 표시를 달지 않습니다 (선택)
    ========================================================= */
 const BUDGET = [
   { act: "활동 1 · 계산기 클리커", item: "계산기", note: "11개 × 5,000원", cost: 55000 },
   { act: "활동 1 · 계산기 클리커", item: "스티커", note: "캐릭터·알파벳·입체·보석 스티커", cost: 22930 },
   { act: "활동 1 · 계산기 클리커", item: "양면테이프", note: "장식 고정용", cost: 1000 },
+  { act: "활동 1 · 기념품", item: "연세대학교 기념품 텀블러", note: "10개 × 15,000원", cost: 150000, nobadge: true },
   { act: "활동 2 · 크런치 말랑이", item: "투명 말랑이 고무공", note: "케이블타이 포함 20개입", cost: 11800 },
   { act: "활동 2 · 크런치 말랑이", item: "디폼블럭 파츠", note: "800개", cost: 5760 },
   { act: "활동 2 · 크런치 말랑이", item: "투명 슬라임", note: "80g × 12개", cost: 24000 },
@@ -272,7 +274,7 @@ if (budget) {
     let head = "";
     if (i === 0 || BUDGET[i - 1].act !== b.act) {
       const rows = BUDGET.filter(x => x.act === b.act);
-      const badge = !rows.some(isNum) ? "" : rows.some(x => x.est) ? `<span class="badge todo">예상</span>` : `<span class="badge ok">확정</span>`;
+      const badge = !rows.some(isNum) || rows.some(x => x.nobadge) ? "" : rows.some(x => x.est) ? `<span class="badge todo">예상</span>` : `<span class="badge ok">확정</span>`;
       head = `<tr class="grp"><th scope="colgroup">${esc(b.act)}${badge}</th><td class="num">${rows.length > 1 && rows.every(isNum) ? won(sum(rows)) : ""}</td></tr>`;
     }
     return `${head}<tr><td>${esc(b.item)}${b.note ? ` <span class="note">(${esc(b.note)})</span>` : ""}</td><td class="num">${isNum(b) ? won(b.cost) : pending}</td></tr>`;

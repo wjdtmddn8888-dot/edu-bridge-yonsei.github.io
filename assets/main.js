@@ -295,3 +295,45 @@ if (matchMedia("(prefers-reduced-motion:no-preference)").matches && "Intersectio
     if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("pre"); io.observe(el); }
   });
 }
+
+/* ---------- 읽는 위치 진행 바 + 맨 위로 가기 버튼 ----------
+   두 요소 모두 여기서 만들어 붙이므로 HTML은 고칠 필요가 없습니다.
+   - 진행 바: 메뉴 바 아래쪽 가장자리에 붙는 얇은 선. 화면 두 장보다 긴 페이지에서만 보입니다.
+   - 맨 위로 버튼: 화면 한 장 넘게 내려가면 오른쪽 아래에 나타납니다. */
+(() => {
+  const nav = document.querySelector(".nav");
+  const bar = document.createElement("div");
+  bar.className = "read-bar";
+  bar.setAttribute("aria-hidden", "true");
+  bar.innerHTML = "<i></i>";
+  if (nav) nav.appendChild(bar);
+
+  const top = document.createElement("button");
+  top.type = "button";
+  top.className = "to-top";
+  top.setAttribute("aria-label", "맨 위로 가기");
+  top.innerHTML = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.5V4.5M5 9.5l5-5 5 5"/></svg>`;
+  document.body.appendChild(top);
+
+  const reduce = matchMedia("(prefers-reduced-motion:reduce)");
+  top.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: reduce.matches ? "auto" : "smooth" });
+    const brand = document.querySelector(".brand");
+    if (brand) brand.focus({ preventScroll: true });
+  });
+
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const y = scrollY;
+    bar.classList.toggle("on", max > innerHeight);
+    bar.firstChild.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, y / max)) : 0})`;
+    top.classList.toggle("on", y > innerHeight);
+  };
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener("scroll", req, { passive: true });
+  addEventListener("resize", req);
+  addEventListener("load", req);
+  update();
+})();

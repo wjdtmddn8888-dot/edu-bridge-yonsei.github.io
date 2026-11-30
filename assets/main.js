@@ -71,19 +71,19 @@ const ARCH_GROUPS = [
    tags   : 핵심 키워드 (선택). # 없이 적습니다. 예) tags: ["중간발표", "현장지원"]
    ========================================================= */
 const TEAM = [
-  { name: "김태연", animal: "fox", major: "정치외교학과", role: "대외협력 · 예산 설계",
+  { name: "김태연", animal: "dog", major: "정치외교학과", role: "대외협력 · 예산 설계",
     tags: ["기관연계·대외소통", "발표"] },
-  { name: "송서영", animal: "rabbit", major: "응용통계학과", role: "팀장 · 프로젝트 총괄",
+  { name: "송서영", animal: "dog", major: "응용통계학과", role: "팀장 · 프로젝트 총괄",
     tags: ["PPT제작", "운영관리"] },
-  { name: "송주헌", animal: "bear", major: "영어영문학", role: "프로젝트 기획 · 미디어",
+  { name: "송주헌", animal: "dog", major: "영어영문학", role: "프로젝트 기획 · 미디어",
     tags: ["촬영·영상제작", "기관미팅·현장준비"] },
   { name: "유동원", animal: "dog", major: "경제학과", role: "방향 설계 · 프로그램 기획",
     tags: ["현황파악", "기관소통·자료조사"] },
-  { name: "정승우", animal: "penguin", major: "컴퓨터과학과", role: "웹 개발 · 자료 조사",
+  { name: "정승우", animal: "dog", major: "컴퓨터과학과", role: "웹 개발 · 자료 조사",
     tags: ["내용구성", "물품구매"] },
-  { name: "정현석", animal: "panda", major: "전기전자공학", role: "물품 기부 · 현장 지원",
+  { name: "정현석", animal: "dog", major: "전기전자공학", role: "물품 기부 · 현장 지원",
     tags: ["기부·아두이노기획", "자료정리"] },
-  { name: "조현정", animal: "cat", major: "언론홍보영상학", role: "프로그램 기획 · 운영 총괄",
+  { name: "조현정", animal: "dog", major: "언론홍보영상학", role: "프로그램 기획 · 운영 총괄",
     tags: ["현장메인진행", "발표"] }
 ];
 

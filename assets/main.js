@@ -103,6 +103,7 @@ const BUDGET = [
   { act: "나눔 · 활동 3", item: "우공비 문제집", note: "망원무지개지역아동센터", cost: 200000, est: true },
   { act: "나눔 · 활동 4", item: "만화책", cost: 200000, est: true },
   { act: "활동 1 · 기념품", item: "연세대학교 기념품 텀블러", note: "10개 × 15,000원", cost: 150000, nobadge: true },
+  { act: "사이트 운영", item: "사이트 도메인", note: "edubridgenet.com, 2년", cost: 45540, nobadge: true },
   { act: "공통", item: "간식", cost: null }
 ];
 

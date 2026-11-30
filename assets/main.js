@@ -266,7 +266,7 @@ if (teamGrid) {
   const COL = ["#003876", "#1d4fbf", "#16805a", "#2f6bff", "#0b5d8f", "#3a3f9e", "#0f766e"];
   teamGrid.innerHTML = TEAM.map((m, i) => {
     const c = COL[i % COL.length];
-    /* 카드에 마우스를 올리면(휴대폰은 카드를 누르면) 사진 위에 뜨는 인사 말풍선 */
+    /* 카드에 마우스를 올리면(휴대폰은 스크롤해서 카드가 화면 가운데에 오면) 사진 위에 뜨는 인사 말풍선 */
     const say = `<span class="say" aria-hidden="true">안녕하세요 저는 ${esc(m.name)}입니다</span>`;
     const av = m.animal
       ? `<span class="av pic" style="--c:${c}"><img src="img/av-${esc(m.animal)}.png" alt="" width="64" height="64">${say}</span>`
@@ -274,15 +274,27 @@ if (teamGrid) {
     return `<div class="mem rv">${av}<span class="mem-id"><b>${esc(m.name)}</b><span class="major">${esc(m.major)}</span></span>${m.role ? `<span class="mem-role">${esc(m.role)}</span>` : ""}${m.tags ? `<span class="mem-tags">${m.tags.map(t => `<span>#${esc(t)}</span>`).join("")}</span>` : ""}</div>`;
   }).join("");
   if (TEAM.some(m => m.role || m.tags)) teamGrid.classList.add("wide");
-  /* 휴대폰처럼 마우스가 없으면 카드를 눌렀을 때 말풍선을 잠깐 보여 줍니다 */
-  let sayTimer = 0;
-  teamGrid.addEventListener("click", e => {
-    const mem = e.target.closest(".mem"); if (!mem) return;
-    const wasOn = mem.classList.contains("on");
-    teamGrid.querySelectorAll(".mem.on").forEach(x => x.classList.remove("on"));
-    clearTimeout(sayTimer);
-    if (!wasOn) { mem.classList.add("on"); sayTimer = setTimeout(() => mem.classList.remove("on"), 2500); }
-  });
+  /* 휴대폰처럼 마우스가 없는 기기: 스크롤해서 카드가 화면 가운데에 오면 그 카드가 저절로 인사합니다.
+     한 번에 한 명만 말풍선을 띄우고, 카드 사이 빈틈에 가운데가 걸리면 직전 카드의 말풍선을 그대로 둡니다. */
+  if (matchMedia("(hover: none)").matches) {
+    const mems = [...teamGrid.querySelectorAll(".mem")];
+    let cur = null, ticking = false;
+    const pick = () => {
+      ticking = false;
+      const mid = innerHeight / 2;
+      const hit = mems.find(m => { const r = m.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; });
+      const gridBox = teamGrid.getBoundingClientRect();
+      const next = hit || (gridBox.top > mid || gridBox.bottom < mid ? null : cur);
+      if (next === cur) return;
+      if (cur) cur.classList.remove("on");
+      cur = next;
+      if (cur) cur.classList.add("on");
+    };
+    const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(pick); } };
+    addEventListener("scroll", req, { passive: true });
+    addEventListener("resize", req);
+    pick();
+  }
 }
 
 /* ---------- 예산 (result.html) ---------- */

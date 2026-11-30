@@ -266,12 +266,23 @@ if (teamGrid) {
   const COL = ["#003876", "#1d4fbf", "#16805a", "#2f6bff", "#0b5d8f", "#3a3f9e", "#0f766e"];
   teamGrid.innerHTML = TEAM.map((m, i) => {
     const c = COL[i % COL.length];
+    /* 사진에 마우스를 올리면(휴대폰은 누르면) 뜨는 인사 말풍선 */
+    const say = `<span class="say" aria-hidden="true">안녕하세요, 저는 ${esc(m.name)}입니다!</span>`;
     const av = m.animal
-      ? `<span class="av pic" style="--c:${c}"><img src="img/av-${esc(m.animal)}.png" alt="" width="64" height="64"></span>`
-      : `<span class="av" style="background:${c}">${esc(m.name.slice(1))}</span>`;
+      ? `<span class="av pic" style="--c:${c}"><img src="img/av-${esc(m.animal)}.png" alt="" width="64" height="64">${say}</span>`
+      : `<span class="av" style="background:${c}">${esc(m.name.slice(1))}${say}</span>`;
     return `<div class="mem rv">${av}<span class="mem-id"><b>${esc(m.name)}</b><span class="major">${esc(m.major)}</span></span>${m.role ? `<span class="mem-role">${esc(m.role)}</span>` : ""}${m.tags ? `<span class="mem-tags">${m.tags.map(t => `<span>#${esc(t)}</span>`).join("")}</span>` : ""}</div>`;
   }).join("");
   if (TEAM.some(m => m.role || m.tags)) teamGrid.classList.add("wide");
+  /* 휴대폰처럼 마우스가 없으면 사진을 눌렀을 때 말풍선을 잠깐 보여 줍니다 */
+  let sayTimer = 0;
+  teamGrid.addEventListener("click", e => {
+    const av = e.target.closest(".av"); if (!av) return;
+    const wasOn = av.classList.contains("on");
+    teamGrid.querySelectorAll(".av.on").forEach(x => x.classList.remove("on"));
+    clearTimeout(sayTimer);
+    if (!wasOn) { av.classList.add("on"); sayTimer = setTimeout(() => av.classList.remove("on"), 2500); }
+  });
 }
 
 /* ---------- 예산 (result.html) ---------- */

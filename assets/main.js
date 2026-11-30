@@ -346,3 +346,61 @@ if (matchMedia("(prefers-reduced-motion:no-preference)").matches && "Intersectio
   addEventListener("load", req);
   update();
 })();
+
+/* ---------- 활동 1: 눌러 보는 계산기 클리커 (activity.html, "만들기" 제목 옆) ----------
+   누른 횟수와 소리 켬/끔은 이 기기(브라우저)에만 저장됩니다. */
+(() => {
+  const box = $("clicker"); if (!box) return;
+  const btn = box.querySelector(".clk"), keys = [...box.querySelectorAll(".clk-keys i")];
+  const lcd = $("clk-n"), said = $("clk-said"), mute = box.querySelector(".clk-mute");
+  const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const set = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  let n = Math.max(0, parseInt(get("eb-clicks"), 10) || 0);
+  let muted = get("eb-clicks-muted") === "1";
+  const show = () => { lcd.textContent = String(Math.min(n, 99999999)); said.textContent = n ? `${n.toLocaleString("ko-KR")}번 딸깍` : "눌러 보세요"; };
+  const showMute = () => { mute.setAttribute("aria-pressed", muted); mute.title = muted ? "소리 켜기" : "소리 끄기"; };
+  show(); showMute();
+
+  /* 딸깍 소리: 짧은 잡음 + 높은 톡 소리. 처음 누를 때 오디오를 켭니다. */
+  let ac = null, noise = null;
+  const tick = () => {
+    if (muted) return;
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    if (!ac) {
+      ac = new AC();
+      noise = ac.createBuffer(1, Math.floor(ac.sampleRate * 0.03), ac.sampleRate);
+      const d = noise.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+    }
+    if (ac.state === "suspended") ac.resume();
+    const t = ac.currentTime, out = ac.createGain();
+    out.gain.value = 0.5; out.connect(ac.destination);
+    const src = ac.createBufferSource(), hp = ac.createBiquadFilter();
+    src.buffer = noise; src.playbackRate.value = 0.9 + Math.random() * 0.25;
+    hp.type = "highpass"; hp.frequency.value = 1800;
+    src.connect(hp).connect(out); src.start(t);
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = "triangle"; o.frequency.setValueAtTime(2300 + Math.random() * 300, t); o.frequency.exponentialRampToValueAtTime(900, t + 0.025);
+    g.gain.setValueAtTime(0.35, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.03);
+    o.connect(g).connect(out); o.start(t); o.stop(t + 0.04);
+  };
+
+  const press = key => {
+    key.classList.add("down");
+    setTimeout(() => key.classList.remove("down"), 90);
+    n++; set("eb-clicks", n); show(); tick();
+    if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    const pop = document.createElement("span");
+    pop.className = "clk-pop"; pop.textContent = "+1"; pop.setAttribute("aria-hidden", "true");
+    pop.style.left = key.offsetLeft + key.offsetWidth / 2 + "px";
+    pop.style.top = key.offsetTop - 6 + "px";
+    btn.appendChild(pop);
+    pop.addEventListener("animationend", () => pop.remove());
+  };
+  /* 마우스·손가락은 누른 버튼이, 키보드(스페이스·엔터)는 아무 버튼이 눌립니다. */
+  btn.addEventListener("click", e => {
+    const k = e.target.closest(".clk-keys i");
+    press(k || keys[Math.floor(Math.random() * keys.length)]);
+  });
+  mute.addEventListener("click", () => { muted = !muted; set("eb-clicks-muted", muted ? "1" : "0"); showMute(); });
+})();

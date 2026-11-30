@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&text=Edu%3ABridge&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=202612011600">
+<link rel="stylesheet" href="assets/style.css?v=202612011800">
 </head>
 <body>
 <header class="nav">
@@ -49,10 +49,22 @@
 
   <section class="page-sec" id="plan">
     <div class="wrap">
-      <div class="head cat-head rv" id="make">
-        <span class="eyebrow">활동 1–2</span>
-        <h2>만들기</h2>
-        <p>아동푸른센터 아이들과 함께 만들고 이야기 나눕니다.</p>
+      <div class="cat-row">
+        <div class="head cat-head rv" id="make">
+          <span class="eyebrow">활동 1–2</span>
+          <h2>만들기</h2>
+          <p>아동푸른센터 아이들과 함께 만들고 이야기 나눕니다.</p>
+        </div>
+        <div class="clk-box rv" id="clicker">
+          <button class="clk" type="button" aria-label="활동 1 계산기 클리커 눌러 보기" aria-describedby="clk-said">
+            <span class="clk-lcd"><span class="clk-solar" aria-hidden="true"></span><b id="clk-n">0</b></span>
+            <span class="clk-keys" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><i class="s5"></i><i class="s6"></i><i class="s7"></i><i class="eq"></i></span>
+          </button>
+          <div class="clk-txt">
+            <span class="clk-said" id="clk-said">눌러 보세요</span>
+            <button class="clk-mute" type="button" aria-pressed="false" aria-label="클리커 소리 끄기"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8v4h3l4 3.5v-11L6.5 8z"/><path class="on" d="M13.5 7.5a3.5 3.5 0 010 5M15.5 5.5a6.5 6.5 0 010 9"/><path class="off" d="M13.5 8l4 4M17.5 8l-4 4"/></svg></button>
+          </div>
+        </div>
       </div>
       <div class="target with-ph rv" style="margin-bottom:16px">
         <figure class="side-ph"><img src="img/place-seobu.jpg" alt="서울특별시립 아동푸른센터 건물" loading="lazy" style="object-position:50% 60%"></figure>
@@ -244,7 +256,7 @@
     <p>© 2026 팀 육하원칙 · 연세대학교 시민사회와자원봉사</p>
   </div>
 </footer>
-<script src="assets/main.js?v=202612011600"></script>
+<script src="assets/main.js?v=202612011800"></script>
 <!-- 방문자 통계 (GoatCounter). 막혀도 사이트 동작에는 영향 없음 -->
 <script data-goatcounter="https://tmddn88.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

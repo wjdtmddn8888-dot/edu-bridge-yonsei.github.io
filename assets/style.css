@@ -896,3 +896,35 @@ section{padding-block:88px}
 
 /* 팀: PC에서는 단체사진을 작게 가운데 */
 @media (min-width:641px){.team-photo{max-width:760px;margin-inline:auto}}
+
+/* 활동 1: 눌러 보는 계산기 클리커. "만들기" 제목 오른쪽 빈자리에 둡니다. 크기는 .clk의 font-size 하나로 조절 */
+.cat-row{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:24px}
+.cat-row .cat-head{margin-bottom:0;min-width:0}
+.clk-box{flex:none;display:grid;justify-items:center;gap:8px;margin-right:8px}
+.clk{font-size:10px;position:relative;width:13.2em;padding:.9em .9em 1.05em;border:0;border-radius:1.8em;background:linear-gradient(#f7b8c8,#f2a2b7);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(180,60,95,.18),0 10px 22px -10px rgba(200,70,110,.55);display:grid;gap:.75em;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;transform:rotate(-4deg);transition:transform .2s}
+.clk:hover{transform:rotate(-2deg) translateY(-2px)}
+.clk:focus-visible{outline-offset:4px;border-radius:1.8em}
+.clk-lcd{position:relative;display:flex;justify-content:flex-end;align-items:flex-end;height:3.2em;padding:0 .75em .3em;border-radius:.7em;background:#c7cdbf;box-shadow:inset 0 2px 4px rgba(0,0,0,.25)}
+.clk-solar{position:absolute;left:.6em;top:.55em;width:2.6em;height:.9em;border-radius:.25em;background:linear-gradient(90deg,#4a3c42 0 24%,#5a4a50 24% 26%,#4a3c42 26% 49%,#5a4a50 49% 51%,#4a3c42 51% 74%,#5a4a50 74% 76%,#4a3c42 76%)}
+.clk-lcd b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.9em;font-weight:600;line-height:1;color:#22281f;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.clk-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:.55em}
+.clk-keys i{position:relative;aspect-ratio:1;border-radius:.6em;background:#fde3ea;box-shadow:0 .25em 0 #e48aa3,0 .3em .3em rgba(150,40,80,.2);transition:transform .06s,box-shadow .06s}
+.clk-keys i::after{content:"";position:absolute;inset:22%;border-radius:45%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 14%,transparent 16%),var(--jelly);box-shadow:inset 0 -2px 3px rgba(0,0,0,.12)}
+.clk-keys .s1{--jelly:#9ed4f5}.clk-keys .s2{--jelly:#ffd36e}.clk-keys .s3{--jelly:#c9b2f2}.clk-keys .s4{--jelly:#ff8a8a}
+.clk-keys .s5{--jelly:#ffb877}.clk-keys .s6{--jelly:#8fdcb8}.clk-keys .s7{--jelly:#ff9fc4}
+.clk-keys .eq{background:#ef6f92;box-shadow:0 .25em 0 #c94a6e,0 .3em .3em rgba(150,40,80,.25)}
+.clk-keys .eq::after{inset:30% 26%;border-radius:1px;background:linear-gradient(#fff 0 0) top/100% 2px no-repeat,linear-gradient(#fff 0 0) bottom/100% 2px no-repeat;box-shadow:none}
+.clk-keys i.down{transform:translateY(.25em);box-shadow:0 0 0 #e48aa3,0 1px 1px rgba(150,40,80,.2)}
+.clk-keys .eq.down{box-shadow:0 0 0 #c94a6e}
+.clk-txt{display:flex;align-items:center;gap:6px}
+.clk-said{font-size:13px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.clk-mute{display:grid;place-items:center;width:28px;height:28px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--muted)}
+.clk-mute:hover{color:var(--ink)}
+.clk-mute svg{width:15px;height:15px}
+.clk-mute .off,.clk-mute[aria-pressed="true"] .on{display:none}
+.clk-mute[aria-pressed="true"] .off{display:inline}
+.clk-pop{position:absolute;pointer-events:none;font-size:12px;font-weight:800;color:#d9466f;animation:clkpop .6s ease-out forwards}
+@keyframes clkpop{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-24px)}}
+@media (max-width:640px){.clk{font-size:8px}.clk-box{margin-right:2px}.cat-row{gap:12px}}
+@media (prefers-reduced-motion:reduce){.clk-pop{display:none}.clk,.clk-keys i{transition:none}.clk:hover{transform:rotate(-4deg)}}
+@media print{.clk-box{display:none}}

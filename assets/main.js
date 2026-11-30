@@ -65,15 +65,17 @@ const ARCH_GROUPS = [
 
 /* =========================================================
    2. 팀원  (team.html)
+   animal : 프로필 동물 (선택). img/av-동물.png 그림을 씁니다. 예) animal: "bear" → img/av-bear.png
+            적지 않으면 이름 두 글자가 들어간 동그라미가 나옵니다.
    ========================================================= */
 const TEAM = [
-  { name: "김태연", major: "정치외교학과" },
-  { name: "송서영", major: "응용통계학과" },
-  { name: "송주헌", major: "영어영문학" },
-  { name: "유동원", major: "경제학과" },
-  { name: "정승우", major: "컴퓨터과학과" },
-  { name: "정현석", major: "전기전자공학" },
-  { name: "조현정", major: "언론홍보영상학" }
+  { name: "김태연", animal: "fox", major: "정치외교학과" },
+  { name: "송서영", animal: "rabbit", major: "응용통계학과" },
+  { name: "송주헌", animal: "bear", major: "영어영문학" },
+  { name: "유동원", animal: "dog", major: "경제학과" },
+  { name: "정승우", animal: "penguin", major: "컴퓨터과학과" },
+  { name: "정현석", animal: "panda", major: "전기전자공학" },
+  { name: "조현정", animal: "cat", major: "언론홍보영상학" }
 ];
 
 /* =========================================================
@@ -250,7 +252,13 @@ if (arch) {
 const teamGrid = $("team-grid");
 if (teamGrid) {
   const COL = ["#003876", "#1d4fbf", "#16805a", "#2f6bff", "#0b5d8f", "#3a3f9e", "#0f766e"];
-  teamGrid.innerHTML = TEAM.map((m, i) => `<div class="mem rv"><span class="av" style="background:${COL[i % COL.length]}">${esc(m.name.slice(1))}</span><b>${esc(m.name)}</b><span class="major">${esc(m.major)}</span></div>`).join("");
+  teamGrid.innerHTML = TEAM.map((m, i) => {
+    const c = COL[i % COL.length];
+    const av = m.animal
+      ? `<span class="av pic" style="--c:${c}"><img src="img/av-${esc(m.animal)}.png" alt="" width="64" height="64"></span>`
+      : `<span class="av" style="background:${c}">${esc(m.name.slice(1))}</span>`;
+    return `<div class="mem rv">${av}<b>${esc(m.name)}</b><span class="major">${esc(m.major)}</span></div>`;
+  }).join("");
 }
 
 /* ---------- 예산 (result.html) ---------- */

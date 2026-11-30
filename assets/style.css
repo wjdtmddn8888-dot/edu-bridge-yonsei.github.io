@@ -934,3 +934,12 @@ section{padding-block:88px}
 @media (max-width:640px){.clk{font-size:8px}.clk-box{margin-right:2px}.cat-row{gap:12px}}
 @media (prefers-reduced-motion:reduce){.clk-pop{display:none}.clk,.clk-keys i{transition:none}.clk:hover{transform:rotate(-4deg)}}
 @media print{.clk-box{display:none}}
+
+/* 다크 모드 버튼 (메뉴 맨 오른쪽). 누르면 :root에 data-theme="dark|light"가 붙고, 이 기기에 기억됩니다 */
+.theme-btn{display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);transition:color .15s,background .15s}
+.theme-btn:hover{color:var(--ink);background:var(--bg-2)}
+.theme-btn svg{width:19px;height:19px}
+.theme-btn .i-sun,.theme-btn[aria-pressed="true"] .i-moon{display:none}
+.theme-btn[aria-pressed="true"] .i-sun{display:block}
+@media (prefers-reduced-motion:no-preference){html.theme-anim,html.theme-anim *{transition:background-color .25s,border-color .25s,color .25s!important}}
+@media print{.theme-btn{display:none}}

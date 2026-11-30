@@ -437,3 +437,31 @@ if (matchMedia("(prefers-reduced-motion:no-preference)").matches && "Intersectio
   addEventListener("load", req);
   update();
 })();
+
+/* ---------- 다크 모드 버튼 (모든 페이지, 메뉴 맨 오른쪽) ----------
+   처음에는 기기 설정을 따르고, 버튼을 누르면 그 선택을 이 기기에 기억합니다 (eb-theme: dark | light).
+   깜빡임을 막으려고 각 HTML <head>의 짧은 스크립트가 저장된 값을 미리 적용합니다.
+   로고 글자 그림(<picture>의 다크용 <source>)도 버튼 선택을 따르게 바꿉니다. */
+(() => {
+  const btn = $("theme-btn"); if (!btn) return;
+  const root = document.documentElement, sys = matchMedia("(prefers-color-scheme: dark)");
+  const darkSrcs = [...document.querySelectorAll('picture source[media*="prefers-color-scheme"]')];
+  darkSrcs.forEach(s => { s.dataset.media = s.media; });
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : sys.matches;
+  const sync = () => {
+    const d = isDark(), set = root.dataset.theme;
+    btn.setAttribute("aria-pressed", d);
+    btn.title = d ? "다크 모드 끄기" : "다크 모드 켜기";
+    darkSrcs.forEach(s => { s.media = set ? (set === "dark" ? "all" : "not all") : s.dataset.media; });
+  };
+  btn.addEventListener("click", () => {
+    const next = isDark() ? "light" : "dark";
+    root.classList.add("theme-anim");
+    root.dataset.theme = next;
+    try { localStorage.setItem("eb-theme", next); } catch (e) {}
+    sync();
+    setTimeout(() => root.classList.remove("theme-anim"), 300);
+  });
+  sys.addEventListener ? sys.addEventListener("change", sync) : sys.addListener(sync);
+  sync();
+})();

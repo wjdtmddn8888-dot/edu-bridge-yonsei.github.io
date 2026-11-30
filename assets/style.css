@@ -880,3 +880,16 @@ section{padding-block:88px}
 .tip-do{margin-top:8px;padding:12px 14px;border-radius:12px;background:var(--accent-soft);display:grid;gap:4px}
 .tip-do .tip-l{color:var(--accent);margin-top:0}
 .target.tip .tip-do p{color:var(--ink)}
+
+/* 팀: 역할 설명이 있을 때 넓은 카드 */
+.team-grid.wide{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.team-grid.wide .mem{max-width:none;display:grid;grid-template-columns:56px 1fr;align-items:center;justify-items:start;column-gap:14px;row-gap:10px;padding:22px;text-align:left;align-content:start}
+.team-grid.wide .av{width:56px;height:56px;margin:0}
+.team-grid.wide .av.pic img{width:38px;height:38px}
+.mem-id{display:grid;gap:2px}
+.mem-role,.mem-tags{grid-column:1/-1}
+.mem-role{font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:999px}
+.mem-role{background:none;padding:0;font-size:15px;font-weight:700;color:var(--ink)}
+.mem-tags{display:flex;flex-wrap:wrap;gap:6px}
+.mem-tags span{font-size:13px;font-weight:500;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:999px}
+@media (max-width:440px){.team-grid.wide{grid-template-columns:1fr}}

@@ -67,15 +67,24 @@ const ARCH_GROUPS = [
    2. 팀원  (team.html)
    animal : 프로필 동물 (선택). img/av-동물.png 그림을 씁니다. 예) animal: "bear" → img/av-bear.png
             적지 않으면 이름 두 글자가 들어간 동그라미가 나옵니다.
+   role   : 맡은 역할 한 줄 (선택). 예) "대외 소통 · 예산 기획"
+   tags   : 핵심 키워드 (선택). # 없이 적습니다. 예) tags: ["중간발표", "현장지원"]
    ========================================================= */
 const TEAM = [
-  { name: "김태연", animal: "fox", major: "정치외교학과" },
-  { name: "송서영", animal: "rabbit", major: "응용통계학과" },
-  { name: "송주헌", animal: "bear", major: "영어영문학" },
-  { name: "유동원", animal: "dog", major: "경제학과" },
-  { name: "정승우", animal: "penguin", major: "컴퓨터과학과" },
-  { name: "정현석", animal: "panda", major: "전기전자공학" },
-  { name: "조현정", animal: "cat", major: "언론홍보영상학" }
+  { name: "김태연", animal: "fox", major: "정치외교학과", role: "대외협력 · 예산 설계",
+    tags: ["기관연계·대외소통", "발표"] },
+  { name: "송서영", animal: "rabbit", major: "응용통계학과", role: "팀장 · 프로젝트 총괄",
+    tags: ["PPT제작", "운영관리"] },
+  { name: "송주헌", animal: "bear", major: "영어영문학", role: "프로젝트 기획 · 미디어",
+    tags: ["촬영·영상제작", "기관미팅·현장준비"] },
+  { name: "유동원", animal: "dog", major: "경제학과", role: "방향 설계 · 프로그램 기획",
+    tags: ["현황파악", "기관소통·자료조사"] },
+  { name: "정승우", animal: "penguin", major: "컴퓨터과학과", role: "웹 개발 · 자료 조사",
+    tags: ["내용구성", "물품구매"] },
+  { name: "정현석", animal: "panda", major: "전기전자공학", role: "물품 기부 · 현장 지원",
+    tags: ["기부·아두이노기획", "자료정리"] },
+  { name: "조현정", animal: "cat", major: "언론홍보영상학", role: "프로그램 기획 · 운영 총괄",
+    tags: ["현장메인진행", "발표"] }
 ];
 
 /* =========================================================
@@ -260,8 +269,9 @@ if (teamGrid) {
     const av = m.animal
       ? `<span class="av pic" style="--c:${c}"><img src="img/av-${esc(m.animal)}.png" alt="" width="64" height="64"></span>`
       : `<span class="av" style="background:${c}">${esc(m.name.slice(1))}</span>`;
-    return `<div class="mem rv">${av}<b>${esc(m.name)}</b><span class="major">${esc(m.major)}</span></div>`;
+    return `<div class="mem rv">${av}<span class="mem-id"><b>${esc(m.name)}</b><span class="major">${esc(m.major)}</span></span>${m.role ? `<span class="mem-role">${esc(m.role)}</span>` : ""}${m.tags ? `<span class="mem-tags">${m.tags.map(t => `<span>#${esc(t)}</span>`).join("")}</span>` : ""}</div>`;
   }).join("");
+  if (TEAM.some(m => m.role || m.tags)) teamGrid.classList.add("wide");
 }
 
 /* ---------- 예산 (result.html) ---------- */

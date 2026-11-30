@@ -844,3 +844,13 @@ section{padding-block:88px}
 .chart .bar i{background:var(--brand)}
 .chart .bar i.b{background:var(--ivy)}
 .big.dark b{color:var(--ink)}
+
+/* 팀 프로필 동물 그림 (team.html) */
+.av.pic{background:color-mix(in srgb,var(--c) 14%,var(--surface));box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 28%,transparent)}
+.av.pic img{width:44px;height:44px;display:block}
+
+/* 팀 단체 사진 (team.html) */
+.team-photo{position:relative;margin:0 0 24px;border-radius:20px;overflow:hidden;background:var(--bg-2);aspect-ratio:3/2}
+.team-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.team-photo figcaption{position:absolute;left:14px;bottom:14px;font-size:13px;font-weight:600;color:#fff;background:rgba(0,0,0,.55);padding:5px 12px;border-radius:999px}
+@media (max-width:640px){.team-photo{aspect-ratio:4/3;border-radius:16px}.team-photo figcaption{left:10px;bottom:10px;font-size:12px}}

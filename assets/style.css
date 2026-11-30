@@ -893,3 +893,6 @@ section{padding-block:88px}
 .mem-tags{display:flex;flex-wrap:wrap;gap:6px}
 .mem-tags span{font-size:13px;font-weight:500;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:999px}
 @media (max-width:440px){.team-grid.wide{grid-template-columns:1fr}}
+
+/* 팀: PC에서는 단체사진을 작게 가운데 */
+@media (min-width:641px){.team-photo{max-width:760px;margin-inline:auto}}

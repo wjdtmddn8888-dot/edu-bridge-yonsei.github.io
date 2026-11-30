@@ -165,11 +165,11 @@ if (arch) {
   const X = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>`;
   const ARR = d => `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="${d}"/></svg>`;
 
-  /* 카드 목록 */
+  /* 카드 목록. 묶음마다 id="g-prep|g-act|g-share"가 붙어 archive.html 위쪽 바로가기와 이어집니다 */
   arch.innerHTML = ARCH_GROUPS.map(g => {
     const rows = ARCH.filter(a => a.group === g.key);
     if (!rows.length) return "";
-    return `<div class="rec-group"><div class="rec-head"><h2>${esc(g.title)}</h2><p>${esc(g.desc)}</p></div><div class="rec-grid">${rows.map(a => {
+    return `<div class="rec-group" id="g-${esc(g.key)}"><div class="rec-head"><h2>${esc(g.title)}</h2><p>${esc(g.desc)}</p></div><div class="rec-grid">${rows.map(a => {
       const [c, l] = ST[a.st], p = pics(a);
       const cover = p.length ? `<span class="rec-cover"><img src="${esc(p[0])}" alt="" loading="lazy">${p.length > 1 ? `<span class="rec-count">사진 ${p.length}</span>` : ""}</span>` : "";
       return `<a class="rec-card ${c}${p.length ? " has-cover" : ""}" href="#r-${esc(a.id)}" data-id="${esc(a.id)}">${cover}<span class="rec-body"><span class="meta"><span class="rec-tag">${esc(a.tag)}</span><span class="badge ${c}">${l}</span><time>${esc(a.date)}</time></span><strong>${esc(a.t)}</strong><span class="rec-desc">${esc(a.d)}</span><span class="rec-more">자세히 보기 ${ARR("M4 10h12M11 5l5 5-5 5")}</span></span></a>`;
@@ -301,7 +301,11 @@ if (matchMedia("(prefers-reduced-motion:no-preference)").matches && "Intersectio
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.remove("pre"); io.unobserve(e.target); }
   }), { rootMargin: "0px 0px -8% 0px" });
+  /* 주소에 #act3 처럼 바로 갈 곳이 있으면, 그 요소는 효과 없이 둡니다 (올라오는 18px 때문에 제목이 맨 위 바에 가려지지 않게) */
+  let target = null;
+  try { target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
   document.querySelectorAll(".rv").forEach(el => {
+    if (target && (el === target || el.contains(target))) return;
     if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("pre"); io.observe(el); }
   });
 }
@@ -405,7 +409,7 @@ if (matchMedia("(prefers-reduced-motion:no-preference)").matches && "Intersectio
   mute.addEventListener("click", () => { muted = !muted; set("eb-clicks-muted", muted ? "1" : "0"); showMute(); });
 })();
 
-/* ---------- 섹션 바로가기: 지금 읽는 섹션 표시 (result.html) ----------
+/* ---------- 섹션 바로가기: 지금 읽는 섹션 표시 (result.html, activity.html, archive.html) ----------
    .toc-bar 안의 링크와 같은 id의 섹션을 찾아, 화면 위쪽에 걸린 섹션의 버튼을 파랗게 표시합니다.
    휴대폰처럼 버튼이 옆으로 넘치면 표시된 버튼이 보이도록 바를 옆으로 밀어 줍니다. */
 (() => {
@@ -436,4 +440,32 @@ if (matchMedia("(prefers-reduced-motion:no-preference)").matches && "Intersectio
   addEventListener("resize", req);
   addEventListener("load", req);
   update();
+})();
+
+/* ---------- 다크 모드 버튼 (모든 페이지, 메뉴 맨 오른쪽) ----------
+   처음에는 기기 설정을 따르고, 버튼을 누르면 그 선택을 이 기기에 기억합니다 (eb-theme: dark | light).
+   깜빡임을 막으려고 각 HTML <head>의 짧은 스크립트가 저장된 값을 미리 적용합니다.
+   로고 글자 그림(<picture>의 다크용 <source>)도 버튼 선택을 따르게 바꿉니다. */
+(() => {
+  const btn = $("theme-btn"); if (!btn) return;
+  const root = document.documentElement, sys = matchMedia("(prefers-color-scheme: dark)");
+  const darkSrcs = [...document.querySelectorAll('picture source[media*="prefers-color-scheme"]')];
+  darkSrcs.forEach(s => { s.dataset.media = s.media; });
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : sys.matches;
+  const sync = () => {
+    const d = isDark(), set = root.dataset.theme;
+    btn.setAttribute("aria-pressed", d);
+    btn.title = d ? "다크 모드 끄기" : "다크 모드 켜기";
+    darkSrcs.forEach(s => { s.media = set ? (set === "dark" ? "all" : "not all") : s.dataset.media; });
+  };
+  btn.addEventListener("click", () => {
+    const next = isDark() ? "light" : "dark";
+    root.classList.add("theme-anim");
+    root.dataset.theme = next;
+    try { localStorage.setItem("eb-theme", next); } catch (e) {}
+    sync();
+    setTimeout(() => root.classList.remove("theme-anim"), 300);
+  });
+  sys.addEventListener ? sys.addEventListener("change", sync) : sys.addListener(sync);
+  sync();
 })();

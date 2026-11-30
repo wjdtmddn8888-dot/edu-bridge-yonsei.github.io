@@ -869,15 +869,18 @@ section{padding-block:88px}
 @media (prefers-reduced-motion:reduce){.read-bar,.to-top,.to-top.on{transition:none}}
 @media print{.read-bar,.to-top{display:none}}
 
-/* 결과 페이지: 섹션 바로가기. 맨 위 메뉴(64px) 바로 아래에 붙어 따라오고, 지금 읽는 섹션 버튼이 파랗게 바뀝니다 */
+/* 결과·활동·아카이브 페이지: 섹션 바로가기. 맨 위 메뉴(64px) 바로 아래에 붙어 따라오고, 지금 읽는 섹션 버튼이 파랗게 바뀝니다 */
 .toc-bar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);z-index:40;background:var(--glass);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line)}
 .toc{position:relative;display:flex;gap:8px;padding-block:10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .toc::-webkit-scrollbar{display:none}
 .toc a{flex:none;white-space:nowrap;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:14px;font-weight:500;color:var(--ink-2);transition:border-color .2s,color .2s,background .2s}
 .toc a:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--line));color:var(--accent)}
 .toc a[aria-current="true"]{background:var(--accent-soft);border-color:transparent;color:var(--accent);font-weight:600}
-.toc-bar~section[id]{scroll-margin-top:122px}
-@media (max-width:640px){.toc{margin-inline:-18px;padding-inline:18px;scroll-padding-inline:18px}.toc a{padding:6px 12px;font-size:13px}.toc-bar~section[id]{scroll-margin-top:116px}}
+.toc a small{font-size:12px;font-weight:500;color:var(--muted);margin-left:2px}
+.toc a[aria-current="true"] small{color:inherit;opacity:.75}
+/* 바로가기로 이동하거나 #주소로 들어왔을 때 제목이 바에 가려지지 않게 */
+.toc-bar~section[id],.toc-bar~section [id]{scroll-margin-top:136px}
+@media (max-width:640px){.toc{margin-inline:-18px;padding-inline:18px;scroll-padding-inline:18px}.toc a{padding:6px 12px;font-size:13px}.toc-bar~section[id],.toc-bar~section [id]{scroll-margin-top:132px}}
 @media print{.toc-bar{display:none}}
 /* 결과 페이지: 다음 봉사팀에게 카드 */
 .target.tip{gap:6px}
@@ -934,3 +937,10 @@ section{padding-block:88px}
 @media (max-width:640px){.clk{font-size:8px}.clk-box{margin-right:2px}.cat-row{gap:12px}}
 @media (prefers-reduced-motion:reduce){.clk-pop{display:none}.clk,.clk-keys i{transition:none}.clk:hover{transform:rotate(-4deg)}}
 @media print{.clk-box{display:none}}
+
+/* 다크 모드 버튼 (메뉴 맨 오른쪽). 누르면 :root에 data-theme="dark|light"가 붙고, 이 기기에 기억됩니다 */
+.theme-btn{display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);transition:color .15s,background .15s}
+.theme-btn:hover{color:var(--ink);background:var(--bg-2)}
+.theme-btn svg{width:19px;height:19px}
+@media (prefers-reduced-motion:no-preference){html.theme-anim,html.theme-anim *{transition:background-color .25s,border-color .25s,color .25s!important}}
+@media print{.theme-btn{display:none}}

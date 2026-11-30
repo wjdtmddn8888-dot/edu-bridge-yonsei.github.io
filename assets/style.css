@@ -944,3 +944,15 @@ section{padding-block:88px}
 .theme-btn svg{width:19px;height:19px}
 @media (prefers-reduced-motion:no-preference){html.theme-anim,html.theme-anim *{transition:background-color .25s,border-color .25s,color .25s!important}}
 @media print{.theme-btn{display:none}}
+
+/* 팀: 팀원 카드에 마우스를 올리면(휴대폰은 카드를 누르면) 사진 위에 "안녕하세요 저는 ○○○입니다" 말풍선 */
+.team-grid .av{position:relative;-webkit-tap-highlight-color:transparent}
+.av .say{position:absolute;left:-6px;bottom:calc(100% + 12px);z-index:5;white-space:nowrap;padding:8px 13px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;line-height:1.4;letter-spacing:-.01em;box-shadow:var(--shadow-lg);opacity:0;transform:translateY(6px) scale(.94);transform-origin:34px 100%;transition:opacity .16s ease,transform .2s cubic-bezier(.2,.8,.3,1.3);pointer-events:none}
+.av .say::after{content:"";position:absolute;left:27px;top:100%;border:7px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.team-grid:not(.wide) .av .say{left:50%;margin-left:-34px}
+.mem:hover .av .say,.mem.on .av .say{opacity:1;transform:none}
+.team-grid .mem{-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:no-preference){.mem:hover .av.pic img,.mem.on .av.pic img{animation:av-tilt .6s ease-in-out}}
+@keyframes av-tilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-12deg)}65%{transform:rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){.av .say{transition:opacity .16s}}
+@media print{.av .say{display:none}}

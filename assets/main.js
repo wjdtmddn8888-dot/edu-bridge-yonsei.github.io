@@ -301,7 +301,11 @@ if (matchMedia("(prefers-reduced-motion:no-preference)").matches && "Intersectio
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.remove("pre"); io.unobserve(e.target); }
   }), { rootMargin: "0px 0px -8% 0px" });
+  /* 주소에 #act3 처럼 바로 갈 곳이 있으면, 그 요소는 효과 없이 둡니다 (올라오는 18px 때문에 제목이 맨 위 바에 가려지지 않게) */
+  let target = null;
+  try { target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
   document.querySelectorAll(".rv").forEach(el => {
+    if (target && (el === target || el.contains(target))) return;
     if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("pre"); io.observe(el); }
   });
 }
@@ -405,7 +409,7 @@ if (matchMedia("(prefers-reduced-motion:no-preference)").matches && "Intersectio
   mute.addEventListener("click", () => { muted = !muted; set("eb-clicks-muted", muted ? "1" : "0"); showMute(); });
 })();
 
-/* ---------- 섹션 바로가기: 지금 읽는 섹션 표시 (result.html) ----------
+/* ---------- 섹션 바로가기: 지금 읽는 섹션 표시 (result.html, activity.html) ----------
    .toc-bar 안의 링크와 같은 id의 섹션을 찾아, 화면 위쪽에 걸린 섹션의 버튼을 파랗게 표시합니다.
    휴대폰처럼 버튼이 옆으로 넘치면 표시된 버튼이 보이도록 바를 옆으로 밀어 줍니다. */
 (() => {

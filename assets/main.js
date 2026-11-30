@@ -404,3 +404,36 @@ if (matchMedia("(prefers-reduced-motion:no-preference)").matches && "Intersectio
   });
   mute.addEventListener("click", () => { muted = !muted; set("eb-clicks-muted", muted ? "1" : "0"); showMute(); });
 })();
+
+/* ---------- 섹션 바로가기: 지금 읽는 섹션 표시 (result.html) ----------
+   .toc-bar 안의 링크와 같은 id의 섹션을 찾아, 화면 위쪽에 걸린 섹션의 버튼을 파랗게 표시합니다.
+   휴대폰처럼 버튼이 옆으로 넘치면 표시된 버튼이 보이도록 바를 옆으로 밀어 줍니다. */
+(() => {
+  const bar = document.querySelector(".toc-bar"); if (!bar) return;
+  const toc = bar.querySelector(".toc");
+  const links = [...toc.querySelectorAll('a[href^="#"]')];
+  const items = links.map(a => [a, document.getElementById(a.getAttribute("href").slice(1))]).filter(([, s]) => s);
+  let cur = null, ticking = false;
+  const update = () => {
+    ticking = false;
+    const line = bar.getBoundingClientRect().bottom + 24;
+    let on = null;
+    for (const [a, s] of items) if (s.getBoundingClientRect().top <= line) on = a;
+    /* 맨 아래까지 내리면 마지막 섹션 */
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2 && items.length) on = items[items.length - 1][0];
+    if (on === cur) return;
+    if (cur) cur.removeAttribute("aria-current");
+    cur = on;
+    if (!on) return;
+    on.setAttribute("aria-current", "true");
+    if (toc.scrollWidth > toc.clientWidth) {
+      const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+      toc.scrollTo({ left: on.offsetLeft - (toc.clientWidth - on.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
+    }
+  };
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener("scroll", req, { passive: true });
+  addEventListener("resize", req);
+  addEventListener("load", req);
+  update();
+})();

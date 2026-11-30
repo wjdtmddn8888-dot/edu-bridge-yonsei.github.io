@@ -92,7 +92,6 @@ const BUDGET = [
   { act: "활동 1 · 계산기 클리커", item: "계산기", note: "11개 × 5,000원", cost: 55000 },
   { act: "활동 1 · 계산기 클리커", item: "스티커", note: "캐릭터·알파벳·입체·보석 스티커", cost: 22930 },
   { act: "활동 1 · 계산기 클리커", item: "양면테이프", note: "장식 고정용", cost: 1000 },
-  { act: "활동 1 · 기념품", item: "연세대학교 기념품 텀블러", note: "10개 × 15,000원", cost: 150000, nobadge: true },
   { act: "활동 2 · 크런치 말랑이", item: "투명 말랑이 고무공", note: "케이블타이 포함 20개입", cost: 11800 },
   { act: "활동 2 · 크런치 말랑이", item: "디폼블럭 파츠", note: "800개", cost: 5760 },
   { act: "활동 2 · 크런치 말랑이", item: "투명 슬라임", note: "80g × 12개", cost: 24000 },
@@ -103,6 +102,7 @@ const BUDGET = [
   { act: "활동 2 · 크런치 말랑이", item: "종이접시", note: "20개입, 파츠 소분용", cost: 1000 },
   { act: "나눔 · 활동 3", item: "우공비 문제집", note: "망원무지개지역아동센터", cost: 200000, est: true },
   { act: "나눔 · 활동 4", item: "만화책", cost: 200000, est: true },
+  { act: "활동 1 · 기념품", item: "연세대학교 기념품 텀블러", note: "10개 × 15,000원", cost: 150000, nobadge: true },
   { act: "공통", item: "간식", cost: null }
 ];
 

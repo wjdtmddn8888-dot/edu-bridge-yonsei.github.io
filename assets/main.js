@@ -165,11 +165,11 @@ if (arch) {
   const X = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>`;
   const ARR = d => `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="${d}"/></svg>`;
 
-  /* 카드 목록 */
+  /* 카드 목록. 묶음마다 id="g-prep|g-act|g-share"가 붙어 archive.html 위쪽 바로가기와 이어집니다 */
   arch.innerHTML = ARCH_GROUPS.map(g => {
     const rows = ARCH.filter(a => a.group === g.key);
     if (!rows.length) return "";
-    return `<div class="rec-group"><div class="rec-head"><h2>${esc(g.title)}</h2><p>${esc(g.desc)}</p></div><div class="rec-grid">${rows.map(a => {
+    return `<div class="rec-group" id="g-${esc(g.key)}"><div class="rec-head"><h2>${esc(g.title)}</h2><p>${esc(g.desc)}</p></div><div class="rec-grid">${rows.map(a => {
       const [c, l] = ST[a.st], p = pics(a);
       const cover = p.length ? `<span class="rec-cover"><img src="${esc(p[0])}" alt="" loading="lazy">${p.length > 1 ? `<span class="rec-count">사진 ${p.length}</span>` : ""}</span>` : "";
       return `<a class="rec-card ${c}${p.length ? " has-cover" : ""}" href="#r-${esc(a.id)}" data-id="${esc(a.id)}">${cover}<span class="rec-body"><span class="meta"><span class="rec-tag">${esc(a.tag)}</span><span class="badge ${c}">${l}</span><time>${esc(a.date)}</time></span><strong>${esc(a.t)}</strong><span class="rec-desc">${esc(a.d)}</span><span class="rec-more">자세히 보기 ${ARR("M4 10h12M11 5l5 5-5 5")}</span></span></a>`;
@@ -409,7 +409,7 @@ if (matchMedia("(prefers-reduced-motion:no-preference)").matches && "Intersectio
   mute.addEventListener("click", () => { muted = !muted; set("eb-clicks-muted", muted ? "1" : "0"); showMute(); });
 })();
 
-/* ---------- 섹션 바로가기: 지금 읽는 섹션 표시 (result.html, activity.html) ----------
+/* ---------- 섹션 바로가기: 지금 읽는 섹션 표시 (result.html, activity.html, archive.html) ----------
    .toc-bar 안의 링크와 같은 id의 섹션을 찾아, 화면 위쪽에 걸린 섹션의 버튼을 파랗게 표시합니다.
    휴대폰처럼 버튼이 옆으로 넘치면 표시된 버튼이 보이도록 바를 옆으로 밀어 줍니다. */
 (() => {

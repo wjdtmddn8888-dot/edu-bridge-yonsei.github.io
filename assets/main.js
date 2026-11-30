@@ -298,15 +298,14 @@ if (matchMedia("(prefers-reduced-motion:no-preference)").matches && "Intersectio
 
 /* ---------- 읽는 위치 진행 바 + 맨 위로 가기 버튼 ----------
    두 요소 모두 여기서 만들어 붙이므로 HTML은 고칠 필요가 없습니다.
-   - 진행 바: 메뉴 바 아래쪽 가장자리에 붙는 얇은 선. 화면 두 장보다 긴 페이지에서만 보입니다.
+   - 진행 바: 화면 오른쪽 가장자리의 얇은 세로선. 스크롤할 수 있는 모든 페이지에서 보입니다.
    - 맨 위로 버튼: 화면 한 장 넘게 내려가면 오른쪽 아래에 나타납니다. */
 (() => {
-  const nav = document.querySelector(".nav");
   const bar = document.createElement("div");
   bar.className = "read-bar";
   bar.setAttribute("aria-hidden", "true");
   bar.innerHTML = "<i></i>";
-  if (nav) nav.appendChild(bar);
+  document.body.appendChild(bar);
 
   const top = document.createElement("button");
   top.type = "button";
@@ -327,8 +326,8 @@ if (matchMedia("(prefers-reduced-motion:no-preference)").matches && "Intersectio
     ticking = false;
     const max = document.documentElement.scrollHeight - innerHeight;
     const y = scrollY;
-    bar.classList.toggle("on", max > innerHeight);
-    bar.firstChild.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, y / max)) : 0})`;
+    bar.classList.toggle("on", max > 0);
+    bar.firstChild.style.transform = `scaleY(${max > 0 ? Math.min(1, Math.max(0, y / max)) : 0})`;
     top.classList.toggle("on", y > innerHeight);
   };
   const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };

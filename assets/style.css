@@ -868,3 +868,15 @@ section{padding-block:88px}
 @media (max-width:480px){.to-top{right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:44px;height:44px}}
 @media (prefers-reduced-motion:reduce){.read-bar,.to-top,.to-top.on{transition:none}}
 @media print{.read-bar,.to-top{display:none}}
+
+/* 결과 페이지: 섹션 바로가기 */
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.toc a{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:14px;font-weight:500;color:var(--ink-2);transition:border-color .2s,color .2s}
+.toc a:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--line));color:var(--accent)}
+/* 결과 페이지: 다음 봉사팀에게 카드 */
+.target.tip{gap:6px}
+.target.tip .kicker{font-family:var(--f-mono)}
+.tip-l{font-size:13px;font-weight:600;color:var(--muted);margin-top:4px}
+.tip-do{margin-top:8px;padding:12px 14px;border-radius:12px;background:var(--accent-soft);display:grid;gap:4px}
+.tip-do .tip-l{color:var(--accent);margin-top:0}
+.target.tip .tip-do p{color:var(--ink)}

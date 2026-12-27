@@ -50,17 +50,18 @@ const ARCH = [
     link: ["activity.html#act1", "활동 1 계획 보기"] },
   { id: "act2", group: "act", tag: "활동 2", t: "크런치 말랑이 만들기", date: "2026.12.07",
     place: "서울특별시립 아동푸른센터", facts: [["시간", "90분"], ["참여", "10명"]],
-    d: "서울특별시립 아동푸른센터에서 진행합니다. 활동이 끝나면 소감을 이곳에 기록합니다.",
-    link: ["activity.html#act2", "활동 2 계획 보기"] },
+    d: "아동푸른센터 아이들과 크런치 재료를 넣어 말랑이를 만들고 꾸몄습니다. 이날은 사진을 찍지 못해 글로만 기록을 남깁니다.",
+    link: ["activity.html#act2", "활동 2 진행 순서 보기"] },
   { id: "act3", group: "share", tag: "활동 3", t: "우공비 문제집 나눔", date: "2026.12.04",
     place: "망원무지개지역아동센터", facts: [["나누는 것", "우공비 문제집"], ["고른 기준", "센터가 요청한 물품"]],
-    d: "센터에 필요한 물품을 물어보고 그에 맞춰 고른 문제집을 전달합니다. 다녀온 뒤 전달 사진과 아이들과 나눈 이야기를 기록합니다.",
-    link: ["activity.html#act3", "활동 3 계획 보기"] }
+    d: "망원무지개지역아동센터의 요청에 맞춰 우공비 초등 수학 문제집을 2학년부터 6학년까지 학년별로 두 권씩, 총 열 권 전달했습니다.",
+    imgs: ["img/act3-workbooks.jpg"], caps: ["망원무지개지역아동센터에 전달한 우공비 초등 수학 문제집"],
+    link: ["activity.html#act3", "활동 3 진행 순서 보기"] }
 ];
 const ARCH_GROUPS = [
   { key: "prep", title: "준비 과정", desc: "함께할 기관을 찾고 활동을 기획하기까지" },
-  { key: "act", title: "만들기", desc: "아동푸른센터 아이들과 함께 만들고 이야기 나눕니다" },
-  { key: "share", title: "나눔", desc: "지역아동센터를 찾아가 센터가 요청한 책을 전달하고, 아이들과 이야기를 나눕니다" }
+  { key: "act", title: "만들기", desc: "아동푸른센터 아이들과 계산기 클리커와 크런치 말랑이를 만들었습니다" },
+  { key: "share", title: "나눔", desc: "망원무지개지역아동센터에 수학 문제집을 전달했습니다" }
 ];
 
 /* =========================================================
@@ -101,16 +102,18 @@ const BUDGET = [
   { act: "활동 1 · 계산기 클리커", item: "계산기", note: "11개 × 5,000원", cost: 55000 },
   { act: "활동 1 · 계산기 클리커", item: "스티커", note: "캐릭터·알파벳·입체·보석 스티커", cost: 22930 },
   { act: "활동 1 · 계산기 클리커", item: "양면테이프", note: "장식 고정용", cost: 1000 },
-  { act: "활동 2 · 크런치 말랑이", item: "투명 말랑이 고무공", note: "케이블타이 포함 20개입", cost: 11800 },
-  { act: "활동 2 · 크런치 말랑이", item: "디폼블럭 파츠", note: "800개", cost: 5760 },
-  { act: "활동 2 · 크런치 말랑이", item: "투명 슬라임", note: "80g × 12개", cost: 24000 },
+  { act: "활동 2 · 크런치 말랑이", item: "투명 말랑이 고무공", note: "케이블타이 포함 1세트", cost: 5976 },
+  { act: "활동 2 · 크런치 말랑이", item: "디폼 블록", note: "8mm, 30색 800개", cost: 4470 },
+  { act: "활동 2 · 크런치 말랑이", item: "슬라임 주재료", cost: 62000 },
   { act: "활동 2 · 크런치 말랑이", item: "천사점토", note: "50g × 12개", cost: 24000 },
   { act: "활동 2 · 크런치 말랑이", item: "과일 모양 파츠", note: "10개입 × 12개", cost: 12000 },
   { act: "활동 2 · 크런치 말랑이", item: "별 모양 파츠", note: "10개입 × 12개", cost: 12000 },
   { act: "활동 2 · 크런치 말랑이", item: "핀셋", note: "4개, 고무공 입구 벌리는 용도", cost: 4000 },
   { act: "활동 2 · 크런치 말랑이", item: "종이접시", note: "20개입, 파츠 소분용", cost: 1000 },
-  { act: "나눔 · 활동 3", item: "우공비 문제집", note: "망원무지개지역아동센터", cost: 200000, est: true },
-  { act: "나눔 · 활동 4", item: "만화책", cost: 200000, est: true },
+  { act: "활동 2 · 기념품", item: "학사모 곰돌이 키링", note: "12개 × 6,000원", cost: 72000 },
+  { act: "활동 2 · 기념품", item: "종이봉투", note: "1장", cost: 100 },
+  { act: "나눔 · 활동 3", item: "우공비 초등 수학", note: "2~6학년 각 2권, 견적 기준", cost: 148500, est: true },
+  { act: "나눔 · 활동 3", item: "벽걸이 달력", note: "견적서 포함 품목", cost: 3500, est: true },
   { act: "활동 1 · 기념품", item: "연세대학교 기념품 텀블러", note: "10개 × 15,000원", cost: 150000, nobadge: true },
   { act: "사이트 운영", item: "사이트 도메인", note: "edubridgenet.com, 2년", cost: 45540, nobadge: true },
   { act: "공통", item: "간식", cost: null }
@@ -206,7 +209,7 @@ if (arch) {
       <h2 id="rec-title">${esc(a.t)}</h2>
       <dl class="rec-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
       <div class="rec-text"><p>${esc(a.d)}</p>${(a.more || []).map(m => `<p>${esc(m)}</p>`).join("")}</div>
-      ${p.length ? `<div class="rec-gal n${Math.min(p.length, 3)}${p.length % 2 && p.length > 1 ? " odd" : ""}">${p.map((src, i) => { const cap = (a.caps || [])[i]; return `<figure><button type="button" data-i="${i}" aria-label="사진 ${i + 1} 크게 보기"><img src="${esc(src)}" alt="${esc(cap || a.t + " 사진 " + (i + 1))}" loading="lazy"></button>${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>`; }).join("")}</div>${a.group !== "prep" ? `<p class="rec-photo-note">아이들의 얼굴은 나오지 않게 찍거나 가렸습니다.</p>` : ""}` : ""}
+      ${p.length ? `<div class="rec-gal n${Math.min(p.length, 3)}${p.length % 2 && p.length > 1 ? " odd" : ""}">${p.map((src, i) => { const cap = (a.caps || [])[i]; return `<figure><button type="button" data-i="${i}" aria-label="사진 ${i + 1} 크게 보기"><img src="${esc(src)}" alt="${esc(cap || a.t + " 사진 " + (i + 1))}" loading="lazy"></button>${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>`; }).join("")}</div>${a.group === "act" ? `<p class="rec-photo-note">아이들의 얼굴은 나오지 않게 찍거나 가렸습니다.</p>` : ""}` : ""}
       ${a.link ? `<a class="rec-link" href="${esc(a.link[0])}">${esc(a.link[1])} ${ARR("M4 10h12M11 5l5 5-5 5")}</a>` : ""}</div>`;
   };
   const open = id => {

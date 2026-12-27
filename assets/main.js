@@ -99,10 +99,10 @@ const TEAM = [
    nobadge : true 면 그 묶음에 "확정"·"예상" 표시를 달지 않습니다 (선택)
    ========================================================= */
 const BUDGET = [
-  { act: "활동 1 · 계산기 클리커", item: "계산기", note: "11개 × 5,000원", cost: 55000 },
+  { act: "활동 1 · 계산기 클리커", item: "계산기", note: "11개 × 5,000원", cost: 55000, nobadge: true },
   { act: "활동 1 · 계산기 클리커", item: "스티커", note: "캐릭터·알파벳·입체·보석 스티커", cost: 22930 },
   { act: "활동 1 · 계산기 클리커", item: "양면테이프", note: "장식 고정용", cost: 1000 },
-  { act: "활동 2 · 크런치 말랑이", item: "투명 말랑이 고무공", note: "케이블타이 포함 1세트", cost: 5976 },
+  { act: "활동 2 · 크런치 말랑이", item: "투명 말랑이 고무공", note: "케이블타이 포함 1세트", cost: 5976, nobadge: true },
   { act: "활동 2 · 크런치 말랑이", item: "디폼 블록", note: "8mm, 30색 800개", cost: 4470 },
   { act: "활동 2 · 크런치 말랑이", item: "슬라임 주재료", cost: 62000 },
   { act: "활동 2 · 크런치 말랑이", item: "천사점토", note: "50g × 12개", cost: 24000 },
@@ -110,13 +110,13 @@ const BUDGET = [
   { act: "활동 2 · 크런치 말랑이", item: "별 모양 파츠", note: "10개입 × 12개", cost: 12000 },
   { act: "활동 2 · 크런치 말랑이", item: "핀셋", note: "4개", cost: 4000 },
   { act: "활동 2 · 크런치 말랑이", item: "종이접시", note: "20개입", cost: 1000 },
-  { act: "활동 2 · 기념품", item: "학사모 곰돌이 키링", note: "12개 × 6,000원", cost: 72000 },
+  { act: "활동 2 · 기념품", item: "학사모 곰돌이 키링", note: "12개 × 6,000원", cost: 72000, nobadge: true },
   { act: "활동 2 · 기념품", item: "종이봉투", note: "1장", cost: 100 },
-  { act: "나눔 · 활동 3", item: "우공비 초등 수학", note: "2~6학년 각 2권", cost: 148500, est: true },
-  { act: "나눔 · 활동 3", item: "벽걸이 달력", cost: 3500, est: true },
+  { act: "나눔 · 활동 3", item: "우공비 초등 수학", note: "2~6학년 각 2권", cost: 148500, nobadge: true },
+  { act: "나눔 · 활동 3", item: "벽걸이 달력", cost: 3500 },
   { act: "활동 1 · 기념품", item: "연세대학교 기념품 텀블러", note: "10개 × 15,000원", cost: 150000, nobadge: true },
   { act: "사이트 운영", item: "사이트 도메인", note: "edubridgenet.com, 2년", cost: 45540, nobadge: true },
-  { act: "공통", item: "간식", cost: null }
+  { act: "공통", item: "간식", cost: 50000, nobadge: true }
 ];
 
 /* ---------- 모바일 메뉴 ---------- */
